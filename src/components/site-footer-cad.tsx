@@ -74,10 +74,14 @@ export function SiteFooterCad() {
             </Field>
 
             <Field label="Deployed on">
-              <span className="font-sans" aria-hidden>
-                ▲
-              </span>
-              <span className="sr-only">Vercel</span>
+              <a
+                className="link-underline font-sans"
+                href="https://www.netlify.com"
+                target="_blank"
+                rel="noopener"
+              >
+                Netlify
+              </a>
             </Field>
 
             <Field label="Source code">
