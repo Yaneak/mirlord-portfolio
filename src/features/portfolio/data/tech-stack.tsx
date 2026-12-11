@@ -1,0 +1,104 @@
+import {
+  Bot,
+  ClipboardList,
+  Code,
+  Cpu,
+  FileText,
+  LayoutGrid,
+  PenTool,
+  Radio,
+  Satellite,
+  Table,
+  Target,
+  Workflow,
+} from "lucide-react"
+
+import type { TechStack } from "../types/tech-stack"
+
+export const TECH_STACK: TechStack[] = [
+  // Grouped by category, in the order the section should read.
+  {
+    key: "c",
+    title: "C",
+    href: "https://en.cppreference.com/w/c",
+    icon: <Cpu />,
+    categories: ["语言"],
+  },
+  {
+    key: "python",
+    title: "Python",
+    href: "https://www.python.org",
+    icon: <Code />,
+    categories: ["语言"],
+  },
+  {
+    key: "stk",
+    title: "STK",
+    href: "https://www.agi.com",
+    icon: <Satellite />,
+    categories: ["专业仿真"],
+  },
+  {
+    key: "link-budget",
+    title: "卫星链路预算",
+    href: "https://github.com/Yaneak/SatLinkBudget",
+    icon: <Radio />,
+    categories: ["专业仿真"],
+  },
+  {
+    key: "pm",
+    title: "项目管理",
+    href: "#",
+    icon: <ClipboardList />,
+    categories: ["工程方法"],
+  },
+  {
+    key: "requirements",
+    title: "需求分析",
+    href: "#",
+    icon: <Target />,
+    categories: ["工程方法"],
+  },
+  {
+    key: "proposal",
+    title: "技术方案 / 标书",
+    href: "#",
+    icon: <FileText />,
+    categories: ["工程方法"],
+  },
+  {
+    key: "bom",
+    title: "BOM",
+    href: "#",
+    icon: <Table />,
+    categories: ["工程方法"],
+  },
+  {
+    key: "office",
+    title: "Office",
+    href: "https://www.microsoft.com/microsoft-365",
+    icon: <LayoutGrid />,
+    categories: ["工具"],
+  },
+  {
+    key: "visio",
+    title: "Visio",
+    href: "https://www.microsoft.com/microsoft-365/visio",
+    icon: <PenTool />,
+    categories: ["工具"],
+  },
+  {
+    key: "hermes",
+    title: "Hermes",
+    href: "https://github.com/NousResearch",
+    icon: <Bot />,
+    categories: ["AI / 自动化"],
+  },
+  {
+    key: "scripting",
+    title: "脚本自动化",
+    href: "#",
+    icon: <Workflow />,
+    categories: ["AI / 自动化"],
+  },
+]
