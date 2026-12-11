@@ -31,6 +31,12 @@ function readMDXFile(filePath: string) {
  * `dir` (e.g. shared `props.ts`) are ignored — only category folders are read.
  */
 function getMDXData(dir: string) {
+  // The content folder is optional: a fresh checkout with no posts has no
+  // `content/` directory at all (git does not track empty dirs), so guard it.
+  if (!fs.existsSync(dir)) {
+    return [] as Doc[]
+  }
+
   const categoryDirs = fs
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
