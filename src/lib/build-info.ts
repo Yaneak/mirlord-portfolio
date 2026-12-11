@@ -4,9 +4,9 @@ import { USER } from "@/features/portfolio/data/user"
 import packageJson from "../../package.json"
 
 /**
- * Reads the Vercel deployment environment variables, which are server-side
- * only — do not import this from a client component. Set them in `.env.local`
- * to exercise the non-development rendering.
+ * Reads the deployment environment variables (Netlify first, then Vercel),
+ * which are server-side only — do not import this from a client component.
+ * Set them in `.env.local` to exercise the non-development rendering.
  */
 
 const SHORT_SHA_LENGTH = 7
@@ -37,15 +37,37 @@ const BUILD_DATE = dateFormatter.format(
 )
 
 function resolveEnvironment(): BuildEnvironment {
-  const vercelEnv = process.env.VERCEL_ENV
-  return vercelEnv === "production" || vercelEnv === "preview"
-    ? vercelEnv
-    : "development"
+  if (
+    process.env.VERCEL_ENV === "production" ||
+    process.env.VERCEL_ENV === "preview"
+  ) {
+    return process.env.VERCEL_ENV
+  }
+
+  // Netlify sets CONTEXT to production | deploy-preview | branch-deploy.
+  switch (process.env.CONTEXT) {
+    case "production":
+      return "production"
+    case "deploy-preview":
+    case "branch-deploy":
+      return "preview"
+    default:
+      return "development"
+  }
+}
+
+function resolveCommitSha(): string | undefined {
+  return (
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    // Netlify provides the full commit ref on every build.
+    process.env.COMMIT_REF ||
+    undefined
+  )
 }
 
 export function getBuildInfo(): BuildInfo {
   const environment = resolveEnvironment()
-  const commitSha = process.env.VERCEL_GIT_COMMIT_SHA
+  const commitSha = resolveCommitSha()
 
   return {
     commitShortSha: commitSha?.slice(0, SHORT_SHA_LENGTH) ?? null,
