@@ -2,7 +2,7 @@
   "name": "mirlord-portfolio",
   "version": "0.1.0",
   "description": "Personal website.",
-  "homepage": "https://mirlord.vercel.app",
+  "homepage": "https://mirlord.netlify.app",
   "license": "MIT",
   "author": {
     "name": "Mirlord",

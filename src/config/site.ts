@@ -8,7 +8,7 @@ export { MAIN_NAV, MOBILE_NAV } from "./navigation"
  * deployment target is settled; `.env.local` overrides the dev origin through
  * `NEXT_PUBLIC_APP_URL`, and production should set that variable too.
  */
-export const SITE_DOMAIN = "mirlord.vercel.app"
+export const SITE_DOMAIN = "mirlord.netlify.app"
 
 export const SITE_INFO = {
   name: USER.displayName,

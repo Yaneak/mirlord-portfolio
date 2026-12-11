@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
   output: process.env.VERCEL || process.env.NETLIFY ? undefined : "standalone",
   typedRoutes: true,
   transpilePackages: ["next-mdx-remote"],
-  allowedDevOrigins: ["anx.localhost", "anx.local"],
+  allowedDevOrigins: ["mirlord.localhost", "mirlord.local"],
   devIndicators: false,
   experimental: {
     // Rewrite barrel imports to deep imports so a single icon doesn't pull the
