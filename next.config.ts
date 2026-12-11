@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   // Self-hosted on the Aliyun box: `next build` emits .next/standalone with a
   // minimal node_modules tree, which is what the systemd unit runs. On Vercel
   // the platform handles the build output, so standalone is not used there.
-  output: process.env.VERCEL ? undefined : "standalone",
+  output: process.env.VERCEL || process.env.NETLIFY ? undefined : "standalone",
   typedRoutes: true,
   transpilePackages: ["next-mdx-remote"],
   allowedDevOrigins: ["anx.localhost", "anx.local"],
