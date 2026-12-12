@@ -40,7 +40,7 @@ export const TECH_STACK: TechStack[] = [
   },
   {
     key: "link-budget",
-    title: "卫星链路预算",
+    title: "SatLinkBudget",
     href: "https://github.com/Yaneak/SatLinkBudget",
     icon: <Radio />,
     categories: ["专业仿真"],
