@@ -58,8 +58,9 @@ function resolveEnvironment(): BuildEnvironment {
 
 function resolveCommitSha(): string | undefined {
   return (
+    // Inlined at build time by next.config.ts (git rev-parse, env fallback).
+    process.env.BUILD_SHA ||
     process.env.VERCEL_GIT_COMMIT_SHA ||
-    // Netlify provides the full commit ref on every build.
     process.env.COMMIT_REF ||
     undefined
   )

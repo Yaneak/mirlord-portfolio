@@ -1,6 +1,22 @@
+import { execFileSync } from "node:child_process"
+
 import type { NextConfig } from "next"
 
 import { LEGACY_REDIRECTS } from "./src/config/legacy-redirects"
+
+function resolveBuildSha(): string {
+  // Prefer the real git HEAD of the checked-out repo (present on Netlify/Vercel
+  // and locally), falling back to platform-provided env vars.
+  try {
+    return execFileSync("git", ["rev-parse", "HEAD"], {
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString()
+      .trim()
+  } catch {
+    return process.env.COMMIT_REF || process.env.VERCEL_GIT_COMMIT_SHA || ""
+  }
+}
 
 const nextConfig: NextConfig = {
   /**
@@ -10,6 +26,7 @@ const nextConfig: NextConfig = {
    */
   env: {
     BUILD_TIMESTAMP: new Date().toISOString(),
+    BUILD_SHA: resolveBuildSha(),
   },
   reactStrictMode: true,
   poweredByHeader: false,
