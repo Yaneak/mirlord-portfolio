@@ -162,6 +162,11 @@ export function SiteFooterCad() {
                   </a>
                 </li>
                 <li>
+                  <a className="link-underline" href="mailto:yxj2001213@163.com">
+                    Email
+                  </a>
+                </li>
+                <li>
                   <a className="link-underline" href="/now">
                     Now
                   </a>
