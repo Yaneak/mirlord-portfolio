@@ -3,7 +3,7 @@ import type { Project } from "../types/projects"
 export const PROJECTS: Project[] = [
   {
     id: "satellite-ground-station",
-    title: "卫星测控数传地面站",
+    title: "测控数传地面站",
     summary: "主导测控数传地面站项目的全周期交付与地面系统设计。",
     skills: ["项目管理", "地面总体", "需求分析", "系统设计"],
     isExpanded: true,

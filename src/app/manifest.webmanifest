@@ -1,7 +1,7 @@
 {
-  "short_name": "Anx",
-  "name": "Anx",
-  "description": "记录日常，折腾想法，收藏一些舍不得关掉的网页。",
+  "short_name": "Mirlord",
+  "name": "Mirlord",
+  "description": "Mirlord 的个人网站：项目、经历与杂谈笔记。",
   "icons": [
     {
       "src": "/favicon.svg",

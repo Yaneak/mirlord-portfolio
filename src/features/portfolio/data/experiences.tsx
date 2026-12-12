@@ -9,7 +9,7 @@ export const EXPERIENCES: Experience[] = [
     positions: [
       {
         id: "pm-ground-ttc",
-        title: "项目经理 / 测控总体 / 地面总体",
+        title: "项目经理 / 地面总体 / 测控总体",
         employmentPeriod: {
           start: "07.2024",
           end: "05.2026",
