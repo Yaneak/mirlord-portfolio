@@ -72,10 +72,9 @@ export function getBuildInfo(): BuildInfo {
 
   return {
     commitShortSha: commitSha?.slice(0, SHORT_SHA_LENGTH) ?? null,
-    commitUrl:
-      commitSha && environment !== "development"
-        ? `${SOURCE_CODE_GITHUB_URL}/commit/${commitSha}`
-        : null,
+    commitUrl: commitSha
+      ? `${SOURCE_CODE_GITHUB_URL}/commit/${commitSha}`
+      : null,
     environment,
     date: BUILD_DATE,
   }

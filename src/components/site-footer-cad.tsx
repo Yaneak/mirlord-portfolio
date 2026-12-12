@@ -238,28 +238,17 @@ function BuildValue({ build }: { build: BuildInfo }) {
     return <span className="text-muted-foreground">unavailable</span>
   }
 
-  return (
-    <>
-      {build.commitUrl ? (
-        <a
-          className="link-underline"
-          href={build.commitUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          {build.commitShortSha}
-        </a>
-      ) : (
-        build.commitShortSha
-      )}
-
-      {build.environment !== "production" && (
-        <span className="text-muted-foreground">
-          {" "}
-          ({build.environment === "development" ? "local" : build.environment})
-        </span>
-      )}
-    </>
+  return build.commitUrl ? (
+    <a
+      className="link-underline"
+      href={build.commitUrl}
+      target="_blank"
+      rel="noopener"
+    >
+      {build.commitShortSha}
+    </a>
+  ) : (
+    <>{build.commitShortSha}</>
   )
 }
 
