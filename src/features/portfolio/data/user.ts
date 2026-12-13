@@ -10,9 +10,8 @@ export const USER: User = {
   bio: BIO,
   // Rendered as plain text, not markdown — keep these free of link syntax.
   flipSentences: [
-    "项目管理 · 地面总体 · 测控总体。",
-    "把模糊需求拆成可交付的技术方案。",
-    "业余折腾 AI 工具链与本地化。",
+    "An interesting person.",
+    "An aerospace-related designer.",
   ],
   jobTitle: "项目管理 · 地面总体 · 测控总体",
   address: "北京，中国",
