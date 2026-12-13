@@ -45,9 +45,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_INFO.url),
   title: {
     template: `%s – ${SITE_INFO.name}`,
-    default: USER.jobTitle
-      ? `${USER.displayName} – ${USER.jobTitle}`
-      : USER.displayName,
+    // Browser tab suffix comes from the first flip sentence; jobTitle stays
+    // intact for structured data (JSON-LD / llms.txt).
+    default: USER.flipSentences[0]
+      ? `${USER.displayName} – ${USER.flipSentences[0]}`
+      : USER.jobTitle
+        ? `${USER.displayName} – ${USER.jobTitle}`
+        : USER.displayName,
   },
   description: SITE_INFO.description,
   keywords: SITE_INFO.keywords,
