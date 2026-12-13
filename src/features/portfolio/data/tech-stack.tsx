@@ -16,20 +16,35 @@ import {
 import type { TechStack } from "../types/tech-stack"
 
 export const TECH_STACK: TechStack[] = [
-  // Grouped by category, in the order the section should read.
+  // Grouped by category, in the order the section should read:
+  // 01 编程语言 · 02 常用工具 · 03 专业仿真 · 04 工程方法 · 05 人工智能
   {
     key: "c",
     title: "C",
     href: "https://en.cppreference.com/w/c",
     icon: <Cpu />,
-    categories: ["语言"],
+    categories: ["编程语言"],
   },
   {
     key: "python",
     title: "Python",
     href: "https://www.python.org",
     icon: <Code />,
-    categories: ["语言"],
+    categories: ["编程语言"],
+  },
+  {
+    key: "office",
+    title: "Office",
+    href: "https://www.microsoft.com/microsoft-365",
+    icon: <LayoutGrid />,
+    categories: ["常用工具"],
+  },
+  {
+    key: "visio",
+    title: "Visio",
+    href: "https://www.microsoft.com/microsoft-365/visio",
+    icon: <PenTool />,
+    categories: ["常用工具"],
   },
   {
     key: "stk",
@@ -74,31 +89,17 @@ export const TECH_STACK: TechStack[] = [
     categories: ["工程方法"],
   },
   {
-    key: "office",
-    title: "Office",
-    href: "https://www.microsoft.com/microsoft-365",
-    icon: <LayoutGrid />,
-    categories: ["工具"],
-  },
-  {
-    key: "visio",
-    title: "Visio",
-    href: "https://www.microsoft.com/microsoft-365/visio",
-    icon: <PenTool />,
-    categories: ["工具"],
-  },
-  {
     key: "hermes",
     title: "Hermes",
     href: "https://github.com/NousResearch",
     icon: <Bot />,
-    categories: ["AI / 自动化"],
+    categories: ["人工智能"],
   },
   {
     key: "scripting",
     title: "脚本自动化",
     href: "#",
     icon: <Workflow />,
-    categories: ["AI / 自动化"],
+    categories: ["人工智能"],
   },
 ]
